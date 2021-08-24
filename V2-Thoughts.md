@@ -17,3 +17,5 @@ https://github.com/ccxt/ccxt - ccxt did it for crypto. They allow u to develop a
 https://github.com/Lumiwealth/lumibot/tree/master/lumibot/brokers - This one is mostly for backtesting. 
 
 https://github.com/pattertj/LoopTrader - So far it has only TD, but the concept is the same.
+
+https://docs.jesse.trade/ - Nice framework with features like "events", "filers" and "notifications" etc.
