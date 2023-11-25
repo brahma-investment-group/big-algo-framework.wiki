@@ -1,25 +1,9 @@
-Welcome to the big-algo-framework docs! Please note that BIG ALGO FRAMEWORK is still under work-in-progress status and any contributions/ideas/discussions are always welcome.
+**Goal of the project:**
+The algo framework attempts to connect to different data providers/brokers via a unified mechanism. The framework will allow the end user to receive data and send/manage trades to the broker of their choice. No strategy will be provided, and will be the responsibility of the end user to code their own strategy.
 
-The framework is a trading algorithm framework written entirely in Python. It connects to any one of the provided brokers and has the ability to create, place and manages orders/positions automatically.
-
-# Key Features
-The goal for the framework is to provide a flexible engine which allow developers to create trading bots using one of the provided brokers. The Key Features include:
-* An abstract broker and strategy
-* Unified functions for each supported broker.
-* Extensibility for various brokers.
-* Local storage (Postgres) for storing orders and positions data.
-* Support for sending trading alerts to social media platforms such as Discord and Twitter.
-
-# Brokers
-This section attempts to describe all the broker functionalities included in the framework.
-
-## Interactive Brokers (IB)
-URL: https://interactivebrokers.github.io/tws-api/introduction.html
-
-The framework uses the official IB API (Python) library to allow developers to build trading algos that can interact with IB. 
-
-
-TO WRITE:
-1. IB TWS INSTALLATION
-1. IB GATEWAY INSTALLATION
-1. POSTGRES INSTALLATION
+**Architecture**
+1. The algo framework would be separated into different repositories, to help manage the dependencies and add/remove brokers as required. Breakdown:
+    1. Repo 1: This would be the main framework which would consist all the abstract classes and common functions. No specific broker would be in here. This is the repo that any broker repo would inherit.
+    1. Repo 2: This would be a specific broker repo (for ex: Interactive Brokers). This repo would inherit Repo 1 and implement all the functions for the data/trades. There can be any other functions which are not in the abstract one. There can be as many repo 2 (for different brokers) as needed.
+    1. Repo 3: A front end web app which can display trades, metrics etc. This again can connect to any broker via Repo 2. This repo will ideally have a database to store information. The end user is free to choose the database of choice.
+    1. Repo 4: The same as repo 3, but a GUI.
